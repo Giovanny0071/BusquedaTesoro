@@ -1,52 +1,80 @@
 # Búsqueda del tesoro
 
-Juego de consola en Python. El jugador inicia sesión, elige una dificultad e introduce coordenadas para encontrar un diamante oculto. El administrador puede consultar el historial de las partidas finalizadas, las estadísticas de la sesión y los gráficos.
+Juego de consola en Python en el que el jugador busca un diamante oculto en un tablero. Antes de jugar, debe iniciar sesión, elegir una dificultad y establecer el máximo de intentos. El administrador puede consultar el historial y las estadísticas de la sesión.
+
+## Requisitos
+
+- Python 3.10 o posterior.
+- Git, si vas a clonar el repositorio.
+- Matplotlib, que se instala desde `requirements.txt` para mostrar los gráficos.
 
 ## Instalación
 
-Necesitas Python 3.10 o posterior. Descarga el proyecto o clona el repositorio desde GitHub:
+### 1. Descargar el proyecto
+
+Clona el repositorio y entra en la carpeta del proyecto:
 
 ```bash
 git clone https://github.com/Giovanny0071/BusquedaTesoro.git
 cd BusquedaTesoro
 ```
 
-Si vas a ejecutar la versión de desarrollo, cambia a la rama `Dev`:
+Para usar la rama de desarrollo, ejecuta `git switch Dev`. También puedes descargar el ZIP desde GitHub, descomprimirlo y abrir una terminal en la carpeta que contiene `main.py`.
 
-```bash
-git switch Dev
+### 2. Crear un entorno virtual e instalar las dependencias
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Instala Matplotlib, la biblioteca que utiliza el programa para mostrar los gráficos:
+**macOS o Linux**
 
 ```bash
-python -m pip install matplotlib
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
 ```
 
-En Windows, si `python` no se reconoce, usa `py` en los comandos.
+## Configuración de usuarios
 
-## Configuración
+Comprueba que `usuarios.txt` está en la misma carpeta que `main.py`. Si el archivo falta, créalo. Escribe una cuenta por línea, sin encabezado, con el formato `nombre;contraseña;rol`.
 
-Crea o edita `usuarios.txt` en la misma carpeta que `main.py`. Cada línea contiene el nombre, la contraseña y el rol, separados por punto y coma. Usa una línea por cuenta y deja el fichero sin encabezado.
-
-Estas cuentas sirven para probar ambos perfiles:
+Ejemplo con dos cuentas de prueba:
 
 ```text
 ana;AnaPrueba23;Usuario
 admin;AdminPrueba59;Administrador
 ```
 
-Escribe `Usuario` con mayúscula inicial para las cuentas de jugador.
+Respeta las mayúsculas de los roles. Usa contraseñas ficticias para las cuentas de prueba.
 
 ## Ejecución
 
-Abre una terminal en la carpeta que contiene `main.py` y ejecuta:
+Ejecuta el comando correspondiente desde la carpeta que contiene `main.py`.
 
-```bash
-python main.py
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe main.py
 ```
 
-Selecciona **Iniciar sesión** e introduce una cuenta de `usuarios.txt`. Para jugar, elige una dificultad y un máximo de intentos.
+**macOS o Linux**
+
+```bash
+./.venv/bin/python main.py
+```
+
+En el menú inicial, selecciona **Iniciar sesión** e introduce el nombre y la contraseña de una cuenta de `usuarios.txt`.
+
+## Cómo jugar
+
+1. Selecciona **Iniciar nueva partida**.
+2. Elige la dificultad y un máximo de intentos mayor que cero.
+3. Introduce la fila y la columna de la casilla que quieres comprobar. Las coordenadas empiezan en `0`. En un tablero de 5 × 5, los índices válidos van del `0` al `4`.
+4. Tras cuatro intentos fallidos, el juego ofrece la opción de pedir una pista. La pista indica si la casilla seleccionada está cerca o lejos del tesoro y tiene en cuenta las casillas vecinas en horizontal, vertical y diagonal.
+5. La partida termina al encontrar el tesoro, al agotar los intentos o al confirmar que quieres abandonar.
 
 | Dificultad | Tamaño del tablero |
 | --- | --- |
@@ -54,10 +82,13 @@ Selecciona **Iniciar sesión** e introduce una cuenta de `usuarios.txt`. Para ju
 | Normal | 8 × 8 |
 | Difícil | 10 × 10 |
 
-Las coordenadas empiezan en `0`. Por ejemplo, en el tablero fácil, las filas y columnas van del `0` al `4`. Tras cuatro intentos fallidos, el juego ofrece una pista de cercanía.
+## Historial y estadísticas
 
-## Historial, estadísticas y registro
+El administrador puede consultar el historial de las partidas finalizadas y ver su tablero con la posición del tesoro. El apartado de estadísticas incluye el recuento de partidas e intentos, el porcentaje de victorias y dos gráficos: partidas ganadas y perdidas, y partidas por dificultad.
 
-Desde el menú de administrador puedes consultar el historial y abrir las estadísticas con sus gráficos. Las partidas y las estadísticas se guardan en memoria durante la ejecución y se reinician al volver a arrancar el programa.
+Las partidas y las estadísticas se guardan en memoria durante la ejecución. Al cerrar el programa, esos datos se pierden.
 
-Los eventos se guardan en `registro.log`, en la carpeta desde la que ejecutas el programa.
+## Registro de eventos
+
+La aplicación escribe los eventos en `registro.log`, en la carpeta desde la que se ejecuta. Cada entrada incluye la fecha, la hora y el nombre de usuario cuando corresponde. El fichero se conserva entre ejecuciones.
+
